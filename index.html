@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>考研英语单词 - 艾宾浩斯记忆法</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%234f46e5'/%3E%3Ctext x='50' y='72' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EV%3C/text%3E%3C/svg%3E">
+<title>考研英语单词 - 间隔复习法</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -617,7 +618,7 @@ body {
   <div class="header-content">
     <div>
       <div class="header-title">考研英语单词</div>
-      <div class="header-subtitle">艾宾浩斯记忆法</div>
+      <div class="header-subtitle">间隔复习法</div>
     </div>
     <div class="header-stats">
       <div class="header-stat">
@@ -675,7 +676,7 @@ body {
           <div class="setting-desc">每天学习的新单词数量</div>
         </div>
         <div class="setting-control">
-          <input type="number" id="dailyNewWords" min="5" max="100" value="20" onchange="saveSetting('dailyNewWords', this.value)">
+          <input type="number" id="dailyNewWords" min="5" max="100" value="30" onchange="saveSetting('dailyNewWords', this.value)">
         </div>
       </div>
       <div class="setting-row">
@@ -762,18 +763,17 @@ body {
     </div>
 
     <div class="card">
-      <div class="card-title">关于艾宾浩斯记忆法</div>
+      <div class="card-title">关于间隔复习法</div>
       <div style="font-size:14px;color:var(--text-secondary);line-height:1.8">
-        <p>德国心理学家赫尔曼·艾宾浩斯研究发现，遗忘在学习之后立即开始，且遗忘速度先快后慢。</p>
-        <p style="margin-top:8px">本应用根据遗忘曲线，在以下时间点安排复习：</p>
+        <p>基于遗忘曲线原理，采用间隔递增的方式安排复习，帮助你高效记忆单词。</p>
+        <p style="margin-top:8px">本应用在以下时间点安排复习：</p>
         <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">
-          <span style="background:#dbeafe;color:#1d4ed8;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600">20分钟后</span>
-          <span style="background:#d1fae5;color:#047857;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600">1小时后</span>
-          <span style="background:#fef3c7;color:#b45309;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600">9小时后</span>
-          <span style="background:#ede9fe;color:#6d28d9;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600">1天后</span>
-          <span style="background:#fce7f3;color:#be185d;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600">2天后</span>
-          <span style="background:#ccfbf1;color:#0f766e;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600">6天后</span>
-          <span style="background:#e0e7ff;color:#4338ca;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600">31天后</span>
+          <span style="background:#dbeafe;color:#1d4ed8;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600">1天后</span>
+          <span style="background:#d1fae5;color:#047857;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600">2天后</span>
+          <span style="background:#fef3c7;color:#b45309;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600">4天后</span>
+          <span style="background:#ede9fe;color:#6d28d9;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600">7天后</span>
+          <span style="background:#fce7f3;color:#be185d;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600">15天后</span>
+          <span style="background:#ccfbf1;color:#0f766e;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600">30天后</span>
         </div>
         <p style="margin-top:8px">每次成功复习后，下一次复习间隔会延长，帮助你高效记忆。</p>
       </div>
@@ -801,23 +801,22 @@ body {
 const WORD_DB = typeof WORD_DB_DATA !== 'undefined' ? WORD_DB_DATA : [];
 
 const EBBINGHAUS_INTERVALS = [
-  20 * 60 * 1000,           // 20 minutes
-  60 * 60 * 1000,           // 1 hour
-  9 * 60 * 60 * 1000,       // 9 hours
-  24 * 60 * 60 * 1000,      // 1 day
-  2 * 24 * 60 * 60 * 1000,  // 2 days
-  6 * 24 * 60 * 60 * 1000,  // 6 days
-  31 * 24 * 60 * 60 * 1000  // 31 days
+  1 * 24 * 60 * 60 * 1000,   // 1 day
+  2 * 24 * 60 * 60 * 1000,   // 2 days
+  4 * 24 * 60 * 60 * 1000,   // 4 days
+  7 * 24 * 60 * 60 * 1000,   // 7 days
+  15 * 24 * 60 * 60 * 1000,  // 15 days
+  30 * 24 * 60 * 60 * 1000   // 30 days
 ];
 
 const INTERVAL_LABELS = [
-  '20分钟后', '1小时后', '9小时后', '1天后', '2天后', '6天后', '31天后'
+  '1天后', '2天后', '4天后', '7天后', '15天后', '30天后'
 ];
 
 let state = {
   wordProgress: {},
   settings: {
-    dailyNewWords: 20,
+    dailyNewWords: 30,
     showPhonetic: true,
     showExample: true
   },
@@ -825,7 +824,8 @@ let state = {
     totalReviewed: 0,
     correctCount: 0,
     streak: 0,
-    lastStudyDate: null
+    lastStudyDate: null,
+    lastLearnDate: null
   }
 };
 
@@ -882,6 +882,12 @@ function getNewWords() {
   return unlearned.slice(0, count);
 }
 
+function getNextMidnight(daysFromNow) {
+  const now = new Date();
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysFromNow, 0, 0, 0, 0);
+  return midnight.getTime();
+}
+
 function reviewWord(word, level) {
   if (!state.wordProgress[word]) {
     state.wordProgress[word] = {
@@ -901,18 +907,20 @@ function reviewWord(word, level) {
     state.stats.correctCount++;
     progress.reviewCount++;
     if (progress.intervalIndex < EBBINGHAUS_INTERVALS.length) {
-      progress.nextReview = Date.now() + EBBINGHAUS_INTERVALS[progress.intervalIndex];
+      const days = [1, 2, 4, 7, 15, 30][progress.intervalIndex];
+      progress.nextReview = getNextMidnight(days);
       progress.intervalIndex++;
     }
   } else if (level === 1) {
     progress.reviewCount++;
     if (progress.intervalIndex < EBBINGHAUS_INTERVALS.length) {
-      progress.nextReview = Date.now() + Math.floor(EBBINGHAUS_INTERVALS[progress.intervalIndex] * 0.5);
+      const days = [1, 2, 4, 7, 15, 30][progress.intervalIndex];
+      progress.nextReview = getNextMidnight(Math.max(1, Math.floor(days * 0.5)));
     }
   } else {
     progress.intervalIndex = 0;
     progress.reviewCount = 0;
-    progress.nextReview = Date.now() + EBBINGHAUS_INTERVALS[0];
+    progress.nextReview = getNextMidnight(1);
   }
 
   updateStreak();
@@ -975,6 +983,42 @@ let originalWordCount = 0;
 let sessionMemory = {};
 
 function renderLearn() {
+  const today = new Date().toDateString();
+  const todayLearned = [];
+  for (const [word, progress] of Object.entries(state.wordProgress)) {
+    if (progress.firstSeen && new Date(progress.firstSeen).toDateString() === today) {
+      todayLearned.push(word);
+    }
+  }
+
+  if (state.stats.lastLearnDate === today && todayLearned.length > 0) {
+    const learnedWordsHTML = todayLearned.map(w => {
+      const dbEntry = WORD_DB.find(x => x.word === w);
+      const trans = dbEntry ? dbEntry.translation : '';
+      return `<div style="padding:10px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <span style="font-weight:600;font-size:15px">${w}</span>
+          <span style="font-size:12px;color:var(--text-secondary);margin-left:8px">${trans}</span>
+        </div>
+        <span style="font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600;background:#d1fae5;color:#047857">已学习</span>
+      </div>`;
+    }).join('');
+
+    document.getElementById('learnContent').innerHTML = `
+      <div class="animate-in">
+        <div class="card" style="text-align:center">
+          <div style="font-size:48px;margin-bottom:8px">🎉</div>
+          <div style="font-size:16px;font-weight:600;margin-bottom:4px">今日学习已完成！</div>
+          <div style="font-size:13px;color:var(--text-secondary)">你今天学习了 ${todayLearned.length} 个单词</div>
+        </div>
+        <div class="card">
+          <div class="card-title">今日学习的单词</div>
+          ${learnedWordsHTML}
+        </div>
+      </div>`;
+    return;
+  }
+
   const dueWords = getDueWords();
   const newWords = getNewWords();
   const allWords = [...new Set(dueWords.concat(newWords))];
@@ -995,25 +1039,27 @@ function renderLearn() {
   }
 
   document.getElementById('learnContent').innerHTML = `
-    <div class="card" style="text-align:center">
-      <div style="font-size:15px;font-weight:600;margin-bottom:12px">今日学习计划</div>
-      <div style="display:flex;justify-content:center;gap:24px;margin-bottom:16px">
+    <div class="card" style="text-align:center;padding:32px 24px">
+      <div style="font-size:18px;font-weight:700;margin-bottom:16px">今日学习计划</div>
+      <div style="display:flex;justify-content:center;gap:32px;margin-bottom:24px">
         <div style="text-align:center">
-          <div style="font-size:28px;font-weight:700;color:var(--warning)">${dueWords.length}</div>
+          <div style="font-size:32px;font-weight:700;color:var(--warning)">${dueWords.length}</div>
           <div style="font-size:12px;color:var(--text-secondary)">待复习</div>
         </div>
         <div style="width:1px;background:var(--border)"></div>
         <div style="text-align:center">
-          <div style="font-size:28px;font-weight:700;color:var(--primary)">${newWords.length}</div>
+          <div style="font-size:32px;font-weight:700;color:var(--primary)">${newWords.length}</div>
           <div style="font-size:12px;color:var(--text-secondary)">新单词</div>
         </div>
         <div style="width:1px;background:var(--border)"></div>
         <div style="text-align:center">
-          <div style="font-size:28px;font-weight:700;color:var(--success)">${learnQueue.length}</div>
+          <div style="font-size:32px;font-weight:700;color:var(--success)">${learnQueue.length}</div>
           <div style="font-size:12px;color:var(--text-secondary)">总计</div>
         </div>
       </div>
-      <button class="btn btn-primary" onclick="startLearnSession()">开始学习</button>
+      <div style="display:flex;justify-content:center">
+        <button class="btn btn-primary" style="width:200px;padding:14px;font-size:16px" onclick="startLearnSession()">开始学习</button>
+      </div>
     </div>`;
 }
 
@@ -1023,15 +1069,10 @@ function startLearnSession() {
 
 function renderLearnCard() {
   if (learnIndex >= learnQueue.length) {
+    state.stats.lastLearnDate = new Date().toDateString();
+    saveState();
     launchConfetti();
-    const learnedCount = Object.values(sessionMemory).filter(v => v >= 1).length;
-    document.getElementById('learnContent').innerHTML = `
-      <div class="empty-state animate-in">
-        <div class="empty-state-icon">🎊</div>
-        <div class="empty-state-text">太棒了！今日学习完成！</div>
-        <div style="color:var(--text-secondary);font-size:14px;margin-bottom:16px">你已掌握了 ${learnedCount} 个单词</div>
-        <button class="btn btn-primary" onclick="renderLearn()">再来一轮</button>
-      </div>`;
+    renderLearn();
     updateHeaderStats();
     return;
   }
@@ -1058,6 +1099,7 @@ function renderLearnCard() {
       </div>
       <div class="word-card" id="learnWordCard">
         <div id="levelBadge" style="display:none;position:absolute;top:12px;left:16px;font-size:11px;padding:4px 10px;border-radius:10px;font-weight:600"></div>
+        <div class="word-counter">${learnIndex + 1}/${learnQueue.length}</div>
         ${sessionMemory[word] !== null ? (() => {
           const m = sessionMemory[word];
           let bg, color;
@@ -1065,8 +1107,8 @@ function renderLearnCard() {
           else if (m === -1) { bg = '#fef3c7'; color = '#92400e'; }
           else if (m === 0) { bg = '#e0f2fe'; color = '#075985'; }
           else { bg = '#d1fae5'; color = '#065f46'; }
-          return `<div style="position:absolute;top:12px;right:16px;font-size:11px;padding:4px 10px;border-radius:10px;font-weight:600;background:${bg};color:${color}">记忆 ${m >= 0 ? '+' : ''}${m}</div>`;
-        })() : `<div class="word-counter">${learnIndex + 1}/${learnQueue.length}</div>`}
+          return `<div style="position:absolute;top:12px;left:50%;transform:translateX(-50%);font-size:11px;padding:4px 10px;border-radius:10px;font-weight:600;background:${bg};color:${color}">记忆 ${m >= 0 ? '+' : ''}${m}</div>`;
+        })() : ''}
         <div class="word-english">${word}</div>
         ${state.settings.showPhonetic && phonetic ? `<div class="word-phonetic">${phonetic}</div>` : ''}
         <div id="learnTranslation" style="display:none">
@@ -1406,7 +1448,7 @@ window.hideResetModal = function() {
 window.resetAllData = function() {
   state = {
     wordProgress: {},
-    settings: { dailyNewWords: 20, showPhonetic: true, showExample: true },
+    settings: { dailyNewWords: 30, showPhonetic: true, showExample: true },
     stats: { totalReviewed: 0, correctCount: 0, streak: 0, lastStudyDate: null }
   };
   saveState();
